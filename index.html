@@ -3,135 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第二種電気工事士 学習アプリ</title>
+  <title>電気計算</title>
   <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
 
 <div class="app">
-  <div class="header">
-    <h1>第二種電気工事士 学習アプリ</h1>
-    <p>試験合格に向けた集中学習ツール</p>
-  </div>
 
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('home')">ホーム</button>
-    <button class="tab" onclick="switchTab('quiz')">過去問</button>
-    <button class="tab" onclick="switchTab('formula')">公式・計算</button>
-    <button class="tab" onclick="switchTab('vocab')">用語暗記</button>
-    <button class="tab" onclick="switchTab('wiring')">配線図</button>
-  </div>
+  <!-- ─── ヘッダー ─── -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="header-logo">
+        <!-- 電気アイコン（雷マーク） -->
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L4.09 12.45A1 1 0 005 14h6v8l8.91-10.45A1 1 0 0019 10h-6V2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="header-title">電気計算</div>
+        <div class="header-sub">電気計算 学習アプリ</div>
+      </div>
+    </div>
+    <div class="header-streak" id="header-streak">🔥 1日</div>
+  </header>
 
-  <!-- ホーム -->
-  <div id="sec-home" class="section active">
+  <!-- ─── ナビゲーションタブ ─── -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="home" onclick="App.switchTab('home')">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">ホーム</span>
+    </button>
+    <button class="nav-tab" data-tab="quiz" onclick="App.switchTab('quiz')">
+      <span class="tab-icon">📝</span>
+      <span class="tab-label">過去問</span>
+    </button>
+    <button class="nav-tab" data-tab="formula" onclick="App.switchTab('formula')">
+      <span class="tab-icon">⚡</span>
+      <span class="tab-label">公式</span>
+    </button>
+    <button class="nav-tab" data-tab="vocab" onclick="App.switchTab('vocab')">
+      <span class="tab-icon">🃏</span>
+      <span class="tab-label">用語</span>
+    </button>
+    <button class="nav-tab" data-tab="wiring" onclick="App.switchTab('wiring')">
+      <span class="tab-icon">🔌</span>
+      <span class="tab-label">回路図</span>
+    </button>
+    <button class="nav-tab" data-tab="stats" onclick="App.switchTab('stats')">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">履歴</span>
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       ホームセクション
+  ════════════════════════════════════════ -->
+  <section id="sec-home" class="section active">
+
+    <!-- 統計カード -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">今日の問題数</div>
-        <div class="stat-val" id="today-count">0</div>
+        <div class="stat-icon">📖</div>
+        <div class="stat-label">累計解答数</div>
+        <div class="stat-val"><span id="stat-today">0</span><span class="stat-unit">問</span></div>
       </div>
       <div class="stat-card">
+        <div class="stat-icon">🎯</div>
         <div class="stat-label">正答率</div>
-        <div class="stat-val" id="acc-rate">—</div>
+        <div class="stat-val"><span id="stat-acc">—</span></div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">連続学習日</div>
-        <div class="stat-val">1</div>
+        <div class="stat-icon">🔥</div>
+        <div class="stat-label">連続学習</div>
+        <div class="stat-val"><span id="stat-streak">1</span><span class="stat-unit">日</span></div>
       </div>
     </div>
+
+    <!-- カテゴリグリッド -->
     <div class="cat-grid">
-      <div class="cat-card" onclick="startCategory('電気理論')">
-        <div class="cat-icon">⚡</div>
-        <div class="cat-name">電気理論</div>
-        <div class="cat-desc">オームの法則・電力計算</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+      <!-- 第1章 直流回路 -->
+      <div class="cat-card" onclick="App.startCategory('第1章 直流回路')">
+        <div class="cat-thumb theory">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7048E8" stroke-width="2" stroke-linecap="round">
+            <path d="M13 2L4.09 12.45A1 1 0 005 14h6v8l8.91-10.45A1 1 0 0019 10h-6V2z" fill="#7048E8" stroke="none"/>
+          </svg>
+        </div>
+        <div class="cat-name">第1章 直流回路</div>
+        <div class="cat-count" id="cat-count-0">オームの法則・合成抵抗・電力</div>
+        <div class="cat-bar"><div class="cat-fill theory" id="cat-fill-0" style="width:0%"></div></div>
+        <div class="cat-pct" id="cat-pct-0">—</div>
       </div>
-      <div class="cat-card" onclick="startCategory('配線設計')">
-        <div class="cat-icon">📐</div>
-        <div class="cat-name">配線設計</div>
-        <div class="cat-desc">複線図・配線方法</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      <!-- 第2章 電流と磁気 -->
+      <div class="cat-card" onclick="App.startCategory('第2章 電流と磁気')">
+        <div class="cat-thumb design">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C7ED6" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="cat-name">第2章 電流と磁気</div>
+        <div class="cat-count" id="cat-count-1">電磁力・インダクタンス・磁束</div>
+        <div class="cat-bar"><div class="cat-fill design" id="cat-fill-1" style="width:0%"></div></div>
+        <div class="cat-pct" id="cat-pct-1">—</div>
       </div>
-      <div class="cat-card" onclick="startCategory('材料・工具')">
-        <div class="cat-icon">🔧</div>
-        <div class="cat-name">材料・工具</div>
-        <div class="cat-desc">電線・器具・工具の名称</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      <!-- 第3章 静電気 -->
+      <div class="cat-card" onclick="App.startCategory('第3章 静電気')">
+        <div class="cat-thumb tools">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E67700" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </div>
+        <div class="cat-name">第3章 静電気</div>
+        <div class="cat-count" id="cat-count-2">静電容量・コンデンサ・電界</div>
+        <div class="cat-bar"><div class="cat-fill tools" id="cat-fill-2" style="width:0%"></div></div>
+        <div class="cat-pct" id="cat-pct-2">—</div>
       </div>
-      <div class="cat-card" onclick="startCategory('法令')">
-        <div class="cat-icon">📋</div>
-        <div class="cat-name">法令・規程</div>
-        <div class="cat-desc">電気設備技術基準</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+      <!-- 第4章 交流回路 -->
+      <div class="cat-card" onclick="App.startCategory('第4章 交流回路')">
+        <div class="cat-thumb law">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F9E44" stroke-width="2" stroke-linecap="round">
+            <path d="M2 12 Q5 4 8 12 Q11 20 14 12 Q17 4 20 12" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cat-name">第4章 交流回路</div>
+        <div class="cat-count" id="cat-count-3">インピーダンス・力率・三相</div>
+        <div class="cat-bar"><div class="cat-fill law" id="cat-fill-3" style="width:0%"></div></div>
+        <div class="cat-pct" id="cat-pct-3">—</div>
       </div>
     </div>
-    <button class="btn primary" style="width:100%;" onclick="switchTab('quiz')">ランダム出題で学習開始</button>
-  </div>
 
-  <!-- 過去問 -->
-  <div id="sec-quiz" class="section">
+    <!-- スタートボタン群 -->
+    <button class="start-btn" onclick="App.startRandom()">
+      ⚡ ランダム出題で学習開始
+    </button>
+    <div style="display:flex;gap:8px;margin-bottom:1.5rem">
+      <button class="btn" style="flex:1" onclick="App.startBookmarks()">🔖 ブックマークから</button>
+      <button class="btn" style="flex:1" onclick="App.startWeak()">💪 苦手問題を集中学習</button>
+    </div>
+
+    <!-- バッジ -->
+    <div class="recent-section">
+      <div class="section-heading">実績バッジ</div>
+      <div class="achievement-row" id="home-badges"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       過去問セクション
+  ════════════════════════════════════════ -->
+  <section id="sec-quiz" class="section">
     <div id="quiz-content"></div>
-  </div>
+  </section>
 
-  <!-- 公式・計算 -->
-  <div id="sec-formula" class="section">
-    <div class="formula-list">
+  <!-- ════════════════════════════════════════
+       公式・計算セクション
+  ════════════════════════════════════════ -->
+  <section id="sec-formula" class="section">
+
+    <!-- オームの法則 電卓 -->
+    <div class="calc-card">
+      <div class="calc-title">⚡ オームの法則 電卓（2つ入力で残り1つを計算）</div>
+      <div class="calc-row">
+        <div class="calc-label">電圧 V</div>
+        <input class="calc-input" type="number" id="calc-v" placeholder="例: 100">
+        <div class="calc-unit">V</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">電流 I</div>
+        <input class="calc-input" type="number" id="calc-i" placeholder="例: 10">
+        <div class="calc-unit">A</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">抵抗 R</div>
+        <input class="calc-input" type="number" id="calc-r" placeholder="例: 5">
+        <div class="calc-unit">Ω</div>
+      </div>
+      <div class="calc-result" id="calc-ohm-result">2つの値を入力してください</div>
+    </div>
+
+    <!-- 電力量 電卓 -->
+    <div class="calc-card">
+      <div class="calc-title">🔋 電力量 計算</div>
+      <div class="calc-row">
+        <div class="calc-label">電力 P</div>
+        <input class="calc-input" type="number" id="calc-p" placeholder="例: 500">
+        <div class="calc-unit">W</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">時間 t</div>
+        <input class="calc-input" type="number" id="calc-lp" placeholder="例: 3">
+        <div class="calc-unit">h</div>
+      </div>
+      <div class="calc-result" id="calc-power-result">電力と時間を入力してください</div>
+    </div>
+
+    <!-- 公式一覧 -->
+    <div class="formula-group">
+      <div class="formula-group-title">第1章 直流回路</div>
       <div class="formula-card">
         <div class="formula-name">オームの法則</div>
         <div class="formula-eq">V = I × R</div>
         <div class="formula-note">V：電圧[V]　I：電流[A]　R：抵抗[Ω]<br>変形：I = V/R、R = V/I</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">電力</div>
-        <div class="formula-eq">P = V × I = I²R = V²/R</div>
-        <div class="formula-note">P：電力[W]　単位時間あたりのエネルギー消費量</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">電力量</div>
-        <div class="formula-eq">W = P × t</div>
-        <div class="formula-note">W：電力量[Wh or kWh]　t：時間[h]</div>
+        <div class="formula-example">100V ÷ 10Ω = 10A</div>
       </div>
       <div class="formula-card">
         <div class="formula-name">合成抵抗（直列）</div>
-        <div class="formula-eq">R = R₁ + R₂ + ...</div>
-        <div class="formula-note">直列接続では各抵抗を単純に足し合わせる</div>
+        <div class="formula-eq">R = R₁ + R₂ + R₃ + ...</div>
+        <div class="formula-note">直列では各抵抗の和</div>
+        <div class="formula-example">10Ω + 20Ω = 30Ω</div>
       </div>
       <div class="formula-card">
         <div class="formula-name">合成抵抗（並列）</div>
-        <div class="formula-eq">1/R = 1/R₁ + 1/R₂</div>
-        <div class="formula-note">2つの場合：R = (R₁×R₂)/(R₁+R₂)</div>
+        <div class="formula-eq">1/R = 1/R₁ + 1/R₂　2個：R = R₁R₂/(R₁+R₂)</div>
+        <div class="formula-note">並列では合成抵抗は各抵抗より小さくなる</div>
+        <div class="formula-example">(6×12)/(6+12) = 4Ω</div>
       </div>
       <div class="formula-card">
-        <div class="formula-name">電線の許容電流（簡易）</div>
-        <div class="formula-eq">より線 > 単線（同断面積）</div>
-        <div class="formula-note">600V VVF 2.0mm → 24A　1.6mm → 19A（基準値）</div>
+        <div class="formula-name">電力・電力量</div>
+        <div class="formula-eq">P = VI = I²R = V²/R　　W = Pt</div>
+        <div class="formula-note">P：電力[W]　W：電力量[Wh]　t：時間[h]</div>
+        <div class="formula-example">500W × 3h = 1500Wh = 1.5kWh</div>
       </div>
       <div class="formula-card">
-        <div class="formula-name">力率</div>
-        <div class="formula-eq">cosθ = P / S</div>
-        <div class="formula-note">P：有効電力[W]　S：皮相電力[VA]</div>
+        <div class="formula-name">抵抗と抵抗率</div>
+        <div class="formula-eq">R = ρL / A</div>
+        <div class="formula-note">ρ：抵抗率[Ω·m]　L：長さ[m]　A：断面積[m²]</div>
+        <div class="formula-example">ρ=1.72×10⁻⁸、L=100m、A=1mm² → R≈1.72Ω</div>
       </div>
     </div>
-  </div>
 
-  <!-- 用語暗記 -->
-  <div id="sec-vocab" class="section">
-    <div class="vocab-list" id="vocab-list"></div>
-  </div>
+    <div class="formula-group">
+      <div class="formula-group-title">第2章 電流と磁気</div>
+      <div class="formula-card">
+        <div class="formula-name">電磁力</div>
+        <div class="formula-eq">F = B × I × L</div>
+        <div class="formula-note">B：磁束密度[T]　I：電流[A]　L：導体長さ[m]</div>
+        <div class="formula-example">B=2T、I=3A、L=0.5m → F=3N</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">自己誘導起電力</div>
+        <div class="formula-eq">e = -L × ΔI/Δt</div>
+        <div class="formula-note">L：自己インダクタンス[H]　ΔI/Δt：電流変化率[A/s]</div>
+        <div class="formula-example">L=2H、ΔI/Δt=3A/s → e=6V</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">電磁エネルギー</div>
+        <div class="formula-eq">W = L × I² / 2</div>
+        <div class="formula-note">L：インダクタンス[H]　I：電流[A]　W：エネルギー[J]</div>
+        <div class="formula-example">L=8H、I=0.11A → W≈0.0484J</div>
+      </div>
+    </div>
 
-  <!-- 配線図 -->
-  <div id="sec-wiring" class="section">
+    <div class="formula-group">
+      <div class="formula-group-title">第3章 静電気</div>
+      <div class="formula-card">
+        <div class="formula-name">静電容量</div>
+        <div class="formula-eq">C = ε × S / d　　Q = C × V</div>
+        <div class="formula-note">ε：誘電率　S：極板面積[m²]　d：極板間距離[m]</div>
+        <div class="formula-example">C=10μF、V=100V → Q=1mC</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">合成静電容量</div>
+        <div class="formula-eq">直列：1/C = 1/C₁ + 1/C₂　並列：C = C₁ + C₂</div>
+        <div class="formula-note">抵抗の直列・並列と逆の関係</div>
+        <div class="formula-example">4μF と 6μF の直列 → 2.4μF</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">静電エネルギー</div>
+        <div class="formula-eq">W = C × V² / 2 = Q² / (2C)</div>
+        <div class="formula-note">C：静電容量[F]　V：電圧[V]　W：エネルギー[J]</div>
+        <div class="formula-example">C=100μF、V=100V → W=0.5J</div>
+      </div>
+    </div>
+
+    <div class="formula-group">
+      <div class="formula-group-title">第4章 交流回路</div>
+      <div class="formula-card">
+        <div class="formula-name">リアクタンス</div>
+        <div class="formula-eq">XL = 2πfL　　XC = 1/(2πfC)</div>
+        <div class="formula-note">XL：誘導性[Ω]　XC：容量性[Ω]　f：周波数[Hz]</div>
+        <div class="formula-example">f=50Hz、L=0.1H → XL≈31.4Ω</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">インピーダンス・力率</div>
+        <div class="formula-eq">Z = √(R² + X²)　　cosθ = R/Z</div>
+        <div class="formula-note">X = XL − XC（直列RLC回路）</div>
+        <div class="formula-example">R=3、XL=4 → Z=5Ω、cosθ=0.6</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">三相電力</div>
+        <div class="formula-eq">P = √3 × VL × IL × cosθ</div>
+        <div class="formula-note">VL：線間電圧[V]　IL：線電流[A]</div>
+        <div class="formula-example">√3 × 200 × 10 × 0.8 ≈ 2771W</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">共振周波数</div>
+        <div class="formula-eq">f₀ = 1 / (2π√LC)</div>
+        <div class="formula-note">XL = XC となる周波数。電流が最大になる。</div>
+        <div class="formula-example">L=0.1H、C=100μF → f₀≈15.9Hz</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       用語暗記セクション
+  ════════════════════════════════════════ -->
+  <section id="sec-vocab" class="section">
+    <div id="vocab-content"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       配線図セクション
+  ════════════════════════════════════════ -->
+  <section id="sec-wiring" class="section">
     <div id="wiring-content"></div>
-  </div>
-</div>
+  </section>
 
-<!-- データ -->
+  <!-- ════════════════════════════════════════
+       学習履歴セクション
+  ════════════════════════════════════════ -->
+  <section id="sec-stats" class="section">
+    <div id="stats-content"></div>
+  </section>
+
+</div><!-- /.app -->
+
+<!-- ─── データ ─── -->
 <script src="src/data/questions.js"></script>
 <script src="src/data/vocab.js"></script>
-<!-- ロジック -->
+<!-- ─── ロジック ─── -->
+<script src="src/js/storage.js"></script>
+<script src="src/js/achievements.js"></script>
 <script src="src/js/quiz.js"></script>
-<script src="src/js/vocab.js"></script>
+<script src="src/js/flashcard.js"></script>
+<script src="src/js/stats.js"></script>
 <script src="src/js/wiring.js"></script>
-<!-- アプリ本体 -->
 <script src="src/js/app.js"></script>
 
 </body>
