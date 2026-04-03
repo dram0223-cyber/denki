@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>電気計算</title>
+  <title>第二種電気工事士 学習アプリ</title>
   <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
         </svg>
       </div>
       <div>
-        <div class="header-title">電気計算</div>
-        <div class="header-sub">電気計算 学習アプリ</div>
+        <div class="header-title">第二種電気工事士</div>
+        <div class="header-sub">筆記試験 学習アプリ v2.0</div>
       </div>
     </div>
     <div class="header-streak" id="header-streak">🔥 1日</div>
@@ -29,27 +29,27 @@
 
   <!-- ─── ナビゲーションタブ ─── -->
   <nav class="nav-tabs">
-    <button class="nav-tab active" data-tab="home" onclick="App.switchTab('home')">
+    <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">
       <span class="tab-icon">🏠</span>
       <span class="tab-label">ホーム</span>
     </button>
-    <button class="nav-tab" data-tab="quiz" onclick="App.switchTab('quiz')">
+    <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">
       <span class="tab-icon">📝</span>
       <span class="tab-label">過去問</span>
     </button>
-    <button class="nav-tab" data-tab="formula" onclick="App.switchTab('formula')">
+    <button class="nav-tab" data-tab="formula" onclick="switchTab('formula')">
       <span class="tab-icon">⚡</span>
       <span class="tab-label">公式</span>
     </button>
-    <button class="nav-tab" data-tab="vocab" onclick="App.switchTab('vocab')">
+    <button class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">
       <span class="tab-icon">🃏</span>
       <span class="tab-label">用語</span>
     </button>
-    <button class="nav-tab" data-tab="wiring" onclick="App.switchTab('wiring')">
+    <button class="nav-tab" data-tab="wiring" onclick="switchTab('wiring')">
       <span class="tab-icon">🔌</span>
-      <span class="tab-label">回路図</span>
+      <span class="tab-label">配線図</span>
     </button>
-    <button class="nav-tab" data-tab="stats" onclick="App.switchTab('stats')">
+    <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')">
       <span class="tab-icon">📊</span>
       <span class="tab-label">履歴</span>
     </button>
@@ -81,65 +81,70 @@
 
     <!-- カテゴリグリッド -->
     <div class="cat-grid">
-      <!-- 第1章 直流回路 -->
-      <div class="cat-card" onclick="App.startCategory('第1章 直流回路')">
+      <!-- 電気理論 -->
+      <div class="cat-card" onclick="startCategory('電気理論')">
         <div class="cat-thumb theory">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7048E8" stroke-width="2" stroke-linecap="round">
             <path d="M13 2L4.09 12.45A1 1 0 005 14h6v8l8.91-10.45A1 1 0 0019 10h-6V2z" fill="#7048E8" stroke="none"/>
           </svg>
         </div>
-        <div class="cat-name">第1章 直流回路</div>
-        <div class="cat-count" id="cat-count-0">オームの法則・合成抵抗・電力</div>
+        <div class="cat-name">電気理論</div>
+        <div class="cat-count">オームの法則・電力・交流 ／ 25問</div>
         <div class="cat-bar"><div class="cat-fill theory" id="cat-fill-0" style="width:0%"></div></div>
         <div class="cat-pct" id="cat-pct-0">—</div>
       </div>
-      <!-- 第2章 電流と磁気 -->
-      <div class="cat-card" onclick="App.startCategory('第2章 電流と磁気')">
+      <!-- 配線設計 -->
+      <div class="cat-card" onclick="startCategory('配線設計')">
         <div class="cat-thumb design">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C7ED6" stroke-width="2" stroke-linecap="round">
-            <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/>
-            <path d="M12 6v6l4 2"/>
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M17.5 17.5h.01M14 17.5a3.5 3.5 0 013.5-3.5"/>
           </svg>
         </div>
-        <div class="cat-name">第2章 電流と磁気</div>
-        <div class="cat-count" id="cat-count-1">電磁力・インダクタンス・磁束</div>
+        <div class="cat-name">配線設計</div>
+        <div class="cat-count">複線図・分岐回路・接地 ／ 25問</div>
         <div class="cat-bar"><div class="cat-fill design" id="cat-fill-1" style="width:0%"></div></div>
         <div class="cat-pct" id="cat-pct-1">—</div>
       </div>
-      <!-- 第3章 静電気 -->
-      <div class="cat-card" onclick="App.startCategory('第3章 静電気')">
+      <!-- 材料・工具 -->
+      <div class="cat-card" onclick="startCategory('材料・工具')">
         <div class="cat-thumb tools">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E67700" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
           </svg>
         </div>
-        <div class="cat-name">第3章 静電気</div>
-        <div class="cat-count" id="cat-count-2">静電容量・コンデンサ・電界</div>
+        <div class="cat-name">材料・工具</div>
+        <div class="cat-count">ケーブル・器具・測定器 ／ 25問</div>
         <div class="cat-bar"><div class="cat-fill tools" id="cat-fill-2" style="width:0%"></div></div>
         <div class="cat-pct" id="cat-pct-2">—</div>
       </div>
-      <!-- 第4章 交流回路 -->
-      <div class="cat-card" onclick="App.startCategory('第4章 交流回路')">
+      <!-- 法令 -->
+      <div class="cat-card" onclick="startCategory('法令')">
         <div class="cat-thumb law">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F9E44" stroke-width="2" stroke-linecap="round">
-            <path d="M2 12 Q5 4 8 12 Q11 20 14 12 Q17 4 20 12" stroke-linejoin="round"/>
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
           </svg>
         </div>
-        <div class="cat-name">第4章 交流回路</div>
-        <div class="cat-count" id="cat-count-3">インピーダンス・力率・三相</div>
+        <div class="cat-name">法令・規程</div>
+        <div class="cat-count">電気工事士法・電技基準 ／ 25問</div>
         <div class="cat-bar"><div class="cat-fill law" id="cat-fill-3" style="width:0%"></div></div>
         <div class="cat-pct" id="cat-pct-3">—</div>
       </div>
     </div>
 
     <!-- スタートボタン群 -->
-    <button class="start-btn" onclick="App.startRandom()">
-      ⚡ ランダム出題で学習開始
+    <button class="start-btn" onclick="startRandom()">
+      ⚡ ランダム出題で学習開始（全100問）
     </button>
     <div style="display:flex;gap:8px;margin-bottom:1.5rem">
-      <button class="btn" style="flex:1" onclick="App.startBookmarks()">🔖 ブックマークから</button>
-      <button class="btn" style="flex:1" onclick="App.startWeak()">💪 苦手問題を集中学習</button>
+      <button class="btn" style="flex:1" onclick="startBookmarks()">🔖 ブックマークから</button>
+      <button class="btn" style="flex:1" onclick="startWeak()">💪 苦手問題を集中学習</button>
     </div>
 
     <!-- バッジ -->
@@ -200,7 +205,7 @@
 
     <!-- 公式一覧 -->
     <div class="formula-group">
-      <div class="formula-group-title">第1章 直流回路</div>
+      <div class="formula-group-title">基本法則</div>
       <div class="formula-card">
         <div class="formula-name">オームの法則</div>
         <div class="formula-eq">V = I × R</div>
@@ -208,100 +213,94 @@
         <div class="formula-example">100V ÷ 10Ω = 10A</div>
       </div>
       <div class="formula-card">
-        <div class="formula-name">合成抵抗（直列）</div>
-        <div class="formula-eq">R = R₁ + R₂ + R₃ + ...</div>
-        <div class="formula-note">直列では各抵抗の和</div>
-        <div class="formula-example">10Ω + 20Ω = 30Ω</div>
+        <div class="formula-name">電力</div>
+        <div class="formula-eq">P = V × I = I²R = V²/R</div>
+        <div class="formula-note">P：電力[W]　単位時間あたりのエネルギー消費</div>
+        <div class="formula-example">200V × 10A = 2000W</div>
       </div>
       <div class="formula-card">
-        <div class="formula-name">合成抵抗（並列）</div>
-        <div class="formula-eq">1/R = 1/R₁ + 1/R₂　2個：R = R₁R₂/(R₁+R₂)</div>
-        <div class="formula-note">並列では合成抵抗は各抵抗より小さくなる</div>
-        <div class="formula-example">(6×12)/(6+12) = 4Ω</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">電力・電力量</div>
-        <div class="formula-eq">P = VI = I²R = V²/R　　W = Pt</div>
-        <div class="formula-note">P：電力[W]　W：電力量[Wh]　t：時間[h]</div>
+        <div class="formula-name">電力量</div>
+        <div class="formula-eq">W = P × t</div>
+        <div class="formula-note">W：電力量[Wh]　t：時間[h]　1kWh = 1000Wh</div>
         <div class="formula-example">500W × 3h = 1500Wh = 1.5kWh</div>
       </div>
+    </div>
+
+    <div class="formula-group">
+      <div class="formula-group-title">合成抵抗</div>
       <div class="formula-card">
-        <div class="formula-name">抵抗と抵抗率</div>
-        <div class="formula-eq">R = ρL / A</div>
-        <div class="formula-note">ρ：抵抗率[Ω·m]　L：長さ[m]　A：断面積[m²]</div>
-        <div class="formula-example">ρ=1.72×10⁻⁸、L=100m、A=1mm² → R≈1.72Ω</div>
+        <div class="formula-name">直列接続</div>
+        <div class="formula-eq">R = R₁ + R₂ + R₃ + ...</div>
+        <div class="formula-note">直列では各抵抗を単純に足し合わせる</div>
+        <div class="formula-example">10Ω + 20Ω + 30Ω = 60Ω</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">並列接続（2個）</div>
+        <div class="formula-eq">R = (R₁ × R₂) / (R₁ + R₂)</div>
+        <div class="formula-note">並列では合成抵抗は各抵抗より小さくなる</div>
+        <div class="formula-example">(10 × 15) / (10+15) = 150/25 = 6Ω</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">並列接続（一般式）</div>
+        <div class="formula-eq">1/R = 1/R₁ + 1/R₂ + ...</div>
+        <div class="formula-note">逆数の和の逆数が合成抵抗</div>
+        <div class="formula-example">1/R = 1/6 + 1/12 = 3/12 → R = 4Ω</div>
       </div>
     </div>
 
     <div class="formula-group">
-      <div class="formula-group-title">第2章 電流と磁気</div>
+      <div class="formula-group-title">交流回路</div>
       <div class="formula-card">
-        <div class="formula-name">電磁力</div>
-        <div class="formula-eq">F = B × I × L</div>
-        <div class="formula-note">B：磁束密度[T]　I：電流[A]　L：導体長さ[m]</div>
-        <div class="formula-example">B=2T、I=3A、L=0.5m → F=3N</div>
+        <div class="formula-name">インピーダンス（RL直列）</div>
+        <div class="formula-eq">Z = √(R² + X²)</div>
+        <div class="formula-note">R：抵抗[Ω]　XL：誘導リアクタンス = 2πfL</div>
+        <div class="formula-example">R=3, XL=4 → Z=√(9+16)=5Ω</div>
       </div>
       <div class="formula-card">
-        <div class="formula-name">自己誘導起電力</div>
-        <div class="formula-eq">e = -L × ΔI/Δt</div>
-        <div class="formula-note">L：自己インダクタンス[H]　ΔI/Δt：電流変化率[A/s]</div>
-        <div class="formula-example">L=2H、ΔI/Δt=3A/s → e=6V</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">電磁エネルギー</div>
-        <div class="formula-eq">W = L × I² / 2</div>
-        <div class="formula-note">L：インダクタンス[H]　I：電流[A]　W：エネルギー[J]</div>
-        <div class="formula-example">L=8H、I=0.11A → W≈0.0484J</div>
-      </div>
-    </div>
-
-    <div class="formula-group">
-      <div class="formula-group-title">第3章 静電気</div>
-      <div class="formula-card">
-        <div class="formula-name">静電容量</div>
-        <div class="formula-eq">C = ε × S / d　　Q = C × V</div>
-        <div class="formula-note">ε：誘電率　S：極板面積[m²]　d：極板間距離[m]</div>
-        <div class="formula-example">C=10μF、V=100V → Q=1mC</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">合成静電容量</div>
-        <div class="formula-eq">直列：1/C = 1/C₁ + 1/C₂　並列：C = C₁ + C₂</div>
-        <div class="formula-note">抵抗の直列・並列と逆の関係</div>
-        <div class="formula-example">4μF と 6μF の直列 → 2.4μF</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">静電エネルギー</div>
-        <div class="formula-eq">W = C × V² / 2 = Q² / (2C)</div>
-        <div class="formula-note">C：静電容量[F]　V：電圧[V]　W：エネルギー[J]</div>
-        <div class="formula-example">C=100μF、V=100V → W=0.5J</div>
-      </div>
-    </div>
-
-    <div class="formula-group">
-      <div class="formula-group-title">第4章 交流回路</div>
-      <div class="formula-card">
-        <div class="formula-name">リアクタンス</div>
-        <div class="formula-eq">XL = 2πfL　　XC = 1/(2πfC)</div>
-        <div class="formula-note">XL：誘導性[Ω]　XC：容量性[Ω]　f：周波数[Hz]</div>
-        <div class="formula-example">f=50Hz、L=0.1H → XL≈31.4Ω</div>
-      </div>
-      <div class="formula-card">
-        <div class="formula-name">インピーダンス・力率</div>
-        <div class="formula-eq">Z = √(R² + X²)　　cosθ = R/Z</div>
-        <div class="formula-note">X = XL − XC（直列RLC回路）</div>
-        <div class="formula-example">R=3、XL=4 → Z=5Ω、cosθ=0.6</div>
+        <div class="formula-name">力率</div>
+        <div class="formula-eq">cos θ = P / S = R / Z</div>
+        <div class="formula-note">P：有効電力[W]　S：皮相電力[VA]</div>
+        <div class="formula-example">P=800W、S=1000VA → 力率=0.8</div>
       </div>
       <div class="formula-card">
         <div class="formula-name">三相電力</div>
-        <div class="formula-eq">P = √3 × VL × IL × cosθ</div>
-        <div class="formula-note">VL：線間電圧[V]　IL：線電流[A]</div>
+        <div class="formula-eq">P = √3 × V × I × cos θ</div>
+        <div class="formula-note">V：線間電圧[V]　I：線電流[A]</div>
         <div class="formula-example">√3 × 200 × 10 × 0.8 ≈ 2771W</div>
       </div>
+    </div>
+
+    <div class="formula-group">
+      <div class="formula-group-title">電圧降下・許容電流</div>
       <div class="formula-card">
-        <div class="formula-name">共振周波数</div>
-        <div class="formula-eq">f₀ = 1 / (2π√LC)</div>
-        <div class="formula-note">XL = XC となる周波数。電流が最大になる。</div>
-        <div class="formula-example">L=0.1H、C=100μF → f₀≈15.9Hz</div>
+        <div class="formula-name">電圧降下（単相2線式）</div>
+        <div class="formula-eq">e = 2 × I × r</div>
+        <div class="formula-note">r：電線1本の抵抗[Ω]　往復2本分</div>
+        <div class="formula-example">I=10A、r=0.3Ω → e=6V</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">電圧降下（三相3線式）</div>
+        <div class="formula-eq">e = √3 × I × r</div>
+        <div class="formula-note">三相では√3倍</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">VVF許容電流（基準値）</div>
+        <div class="formula-eq">1.6mm → 19A　2.0mm → 24A</div>
+        <div class="formula-note">周囲温度30℃基準。温度補正係数が必要な場合は乗じる。</div>
+      </div>
+    </div>
+
+    <div class="formula-group">
+      <div class="formula-group-title">接地・絶縁</div>
+      <div class="formula-card">
+        <div class="formula-name">B種接地抵抗</div>
+        <div class="formula-eq">R ≤ 150 / If</div>
+        <div class="formula-note">If：高圧側の1線地絡電流[A]</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">絶縁抵抗基準値</div>
+        <div class="formula-eq">対地150V以下 → 0.1MΩ以上</div>
+        <div class="formula-note">300V以下（150V超）→ 0.2MΩ以上<br>300V超 → 0.4MΩ以上</div>
       </div>
     </div>
 
