@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第二種電気工事士 学習アプリ</title>
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>第二種電気工事士 学習アプリ</h1>
+    <p>試験合格に向けた集中学習ツール</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('home')">ホーム</button>
+    <button class="tab" onclick="switchTab('quiz')">過去問</button>
+    <button class="tab" onclick="switchTab('formula')">公式・計算</button>
+    <button class="tab" onclick="switchTab('vocab')">用語暗記</button>
+    <button class="tab" onclick="switchTab('wiring')">配線図</button>
+  </div>
+
+  <!-- ホーム -->
+  <div id="sec-home" class="section active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">今日の問題数</div>
+        <div class="stat-val" id="today-count">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">正答率</div>
+        <div class="stat-val" id="acc-rate">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">連続学習日</div>
+        <div class="stat-val">1</div>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="startCategory('電気理論')">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-name">電気理論</div>
+        <div class="cat-desc">オームの法則・電力計算</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+      </div>
+      <div class="cat-card" onclick="startCategory('配線設計')">
+        <div class="cat-icon">📐</div>
+        <div class="cat-name">配線設計</div>
+        <div class="cat-desc">複線図・配線方法</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      </div>
+      <div class="cat-card" onclick="startCategory('材料・工具')">
+        <div class="cat-icon">🔧</div>
+        <div class="cat-name">材料・工具</div>
+        <div class="cat-desc">電線・器具・工具の名称</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      </div>
+      <div class="cat-card" onclick="startCategory('法令')">
+        <div class="cat-icon">📋</div>
+        <div class="cat-name">法令・規程</div>
+        <div class="cat-desc">電気設備技術基準</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+      </div>
+    </div>
+    <button class="btn primary" style="width:100%;" onclick="switchTab('quiz')">ランダム出題で学習開始</button>
+  </div>
+
+  <!-- 過去問 -->
+  <div id="sec-quiz" class="section">
+    <div id="quiz-content"></div>
+  </div>
+
+  <!-- 公式・計算 -->
+  <div id="sec-formula" class="section">
+    <div class="formula-list">
+      <div class="formula-card">
+        <div class="formula-name">オームの法則</div>
+        <div class="formula-eq">V = I × R</div>
+        <div class="formula-note">V：電圧[V]　I：電流[A]　R：抵抗[Ω]<br>変形：I = V/R、R = V/I</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">電力</div>
+        <div class="formula-eq">P = V × I = I²R = V²/R</div>
+        <div class="formula-note">P：電力[W]　単位時間あたりのエネルギー消費量</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">電力量</div>
+        <div class="formula-eq">W = P × t</div>
+        <div class="formula-note">W：電力量[Wh or kWh]　t：時間[h]</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">合成抵抗（直列）</div>
+        <div class="formula-eq">R = R₁ + R₂ + ...</div>
+        <div class="formula-note">直列接続では各抵抗を単純に足し合わせる</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">合成抵抗（並列）</div>
+        <div class="formula-eq">1/R = 1/R₁ + 1/R₂</div>
+        <div class="formula-note">2つの場合：R = (R₁×R₂)/(R₁+R₂)</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">電線の許容電流（簡易）</div>
+        <div class="formula-eq">より線 > 単線（同断面積）</div>
+        <div class="formula-note">600V VVF 2.0mm → 24A　1.6mm → 19A（基準値）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">力率</div>
+        <div class="formula-eq">cosθ = P / S</div>
+        <div class="formula-note">P：有効電力[W]　S：皮相電力[VA]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用語暗記 -->
+  <div id="sec-vocab" class="section">
+    <div class="vocab-list" id="vocab-list"></div>
+  </div>
+
+  <!-- 配線図 -->
+  <div id="sec-wiring" class="section">
+    <div id="wiring-content"></div>
+  </div>
+</div>
+
+<!-- データ -->
+<script src="src/data/questions.js"></script>
+<script src="src/data/vocab.js"></script>
+<!-- ロジック -->
+<script src="src/js/quiz.js"></script>
+<script src="src/js/vocab.js"></script>
+<script src="src/js/wiring.js"></script>
+<!-- アプリ本体 -->
+<script src="src/js/app.js"></script>
+
+</body>
+</html>

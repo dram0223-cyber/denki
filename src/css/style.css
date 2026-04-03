@@ -1,0 +1,105 @@
+/* ── CSS変数（デフォルト値） ── */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f4;
+  --color-border-primary: #a0a09e;
+  --color-border-secondary: #c8c7c5;
+  --color-border-tertiary: #e4e4e2;
+  --border-radius-md: 6px;
+  --border-radius-lg: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--color-background-primary); }
+
+.app { max-width: 680px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+
+/* ── ヘッダー ── */
+.header { margin-bottom: 1.5rem; }
+.header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.header p  { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+/* ── タブ ── */
+.tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 0; }
+.tab { font-size: 13px; padding: 8px 14px; cursor: pointer; color: var(--color-text-secondary); border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+.tab.active { color: var(--color-text-primary); border-bottom: 2px solid var(--color-text-primary); font-weight: 500; }
+
+/* ── セクション ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── ホーム：統計 ── */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.stat-card  { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+.stat-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.stat-val   { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+
+/* ── ホーム：カテゴリグリッド ── */
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+.cat-card  { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; cursor: pointer; transition: border-color 0.15s; }
+.cat-card:hover { border-color: var(--color-border-primary); }
+.cat-icon  { font-size: 20px; margin-bottom: 8px; }
+.cat-name  { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.cat-desc  { font-size: 12px; color: var(--color-text-secondary); }
+.progress-bar  { height: 4px; background: var(--color-border-tertiary); border-radius: 2px; margin-top: 8px; }
+.progress-fill { height: 100%; border-radius: 2px; background: #1D9E75; }
+
+/* ── 問題エリア ── */
+.q-header   { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.q-badge    { font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); padding: 4px 10px; border-radius: var(--border-radius-md); }
+.q-category { font-size: 12px; color: var(--color-text-secondary); }
+.q-text     { font-size: 16px; color: var(--color-text-primary); line-height: 1.7; margin-bottom: 1.25rem; font-weight: 400; }
+
+/* ── 選択肢 ── */
+.choices  { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+.choice   { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; transition: background 0.1s, border-color 0.1s; background: var(--color-background-primary); }
+.choice:hover:not(.disabled) { border-color: var(--color-border-secondary); background: var(--color-background-secondary); }
+.choice.correct  { border-color: #0F6E56; background: #E1F5EE; }
+.choice.wrong    { border-color: #993C1D; background: #FAECE7; }
+.choice.disabled { cursor: default; }
+.choice-num  { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); min-width: 20px; }
+.choice-text { font-size: 14px; color: var(--color-text-primary); line-height: 1.5; }
+
+/* ── 解説 ── */
+.explanation      { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; margin-bottom: 1.25rem; display: none; }
+.explanation.show { display: block; }
+.exp-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; }
+.exp-text  { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+
+/* ── ボタン ── */
+.q-actions { display: flex; gap: 8px; }
+.btn { font-size: 14px; padding: 10px 20px; border-radius: var(--border-radius-md); cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); transition: background 0.1s; }
+.btn:hover { background: var(--color-background-secondary); }
+.btn.primary { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+.btn.primary:hover { opacity: 0.85; }
+
+/* ── 公式カード ── */
+.formula-list { display: flex; flex-direction: column; gap: 10px; }
+.formula-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; }
+.formula-name { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.formula-eq   { font-size: 18px; font-weight: 500; color: var(--color-text-primary); font-family: var(--font-mono); margin-bottom: 6px; }
+.formula-note { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+/* ── 用語カード ── */
+.vocab-list { display: flex; flex-direction: column; gap: 8px; }
+.vocab-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; cursor: pointer; }
+.vocab-term { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.vocab-def       { font-size: 13px; color: var(--color-text-secondary); margin-top: 6px; display: none; line-height: 1.5; }
+.vocab-def.show  { display: block; }
+
+/* ── 配線図 ── */
+.wiring-diagram { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem; margin-bottom: 1rem; }
+.wiring-q { font-size: 14px; color: var(--color-text-primary); margin-bottom: 1rem; line-height: 1.6; }
+
+/* ── 結果バナー ── */
+.result-banner { text-align: center; padding: 2rem 1rem; }
+.result-score  { font-size: 48px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.result-label  { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+
+/* ── 戻るボタン ── */
+.back-btn { font-size: 13px; color: var(--color-text-secondary); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 1rem; padding: 0; }
+.back-btn:hover { color: var(--color-text-primary); }
