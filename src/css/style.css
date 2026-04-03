@@ -884,3 +884,39 @@ input, select { font-family: inherit; }
 .w-full { width: 100%; }
 .fw-700 { font-weight: 700; }
 .fs-13 { font-size: 13px; }
+
+/* ── 問題画像 ── */
+.quiz-image-wrap {
+  margin: 10px 0 14px;
+  text-align: center;
+}
+.quiz-image {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border);
+  background: #fff;
+}
+
+/* ── 数値入力 ── */
+.numeric-answer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.numeric-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--clr-border2);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color .15s;
+}
+.numeric-input:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px var(--clr-primary-l);
+}
